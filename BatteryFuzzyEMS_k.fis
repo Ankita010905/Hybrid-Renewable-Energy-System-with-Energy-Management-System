@@ -1,0 +1,47 @@
+[System]
+Name='BatteryFuzzyEMS_k'
+Type='sugeno'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='wtaver'
+
+[Input1]
+Name='Pnet'
+Range=[-6000 6000]
+NumMFs=3
+MF1='Deficit':'trapmf',[-6000 -6000 -400 -100]
+MF2='Balanced':'trimf',[-300 0 300]
+MF3='Surplus':'trapmf',[100 400 6000 6000]
+
+[Input2]
+Name='SOC'
+Range=[0 100]
+NumMFs=3
+MF1='Low':'trapmf',[0 0 20 35]
+MF2='Med':'trimf',[25 55 85]
+MF3='High':'trapmf',[75 90 100 100]
+
+[Output1]
+Name='k'
+Range=[0 1]
+NumMFs=3
+MF1='Zero':'constant',[0]
+MF2='Half':'constant',[0.5]
+MF3='Full':'constant',[1]
+
+[Rules]
+1 1, 1 (1) : 1
+1 2, 3 (1) : 1
+1 3, 3 (1) : 1
+2 1, 1 (1) : 1
+2 2, 1 (1) : 1
+2 3, 1 (1) : 1
+3 1, 3 (1) : 1
+3 2, 3 (1) : 1
+3 3, 2 (1) : 1
